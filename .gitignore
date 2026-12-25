@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Le cours reste sur ton Mac, pas sur GitHub
+TUTORIEL.md
