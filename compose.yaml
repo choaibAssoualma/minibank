@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: minibank
       POSTGRES_USER: minibank
-      POSTGRES_PASSWORD: dev-only
+      POSTGRES_PASSWORD: dev-only   # mot de passe local, jamais en prod
     ports:
       - "5432:5432"
     volumes:
@@ -14,6 +14,20 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Démarre seulement avec : docker compose --profile app up
+  app:
+    build: .
+    profiles: ["app"]
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/minibank
+      DB_USER: minibank
+      DB_PASSWORD: dev-only
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres-data:
