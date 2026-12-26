@@ -1,0 +1,26 @@
+name: minibank-jenkins
+services:
+  jenkins:
+    build: .
+    # root + docker.sock = tous les droits sur ton Docker.
+    # Acceptable sur ton PC pour apprendre, jamais sur un serveur d'entreprise.
+    user: root
+    ports:
+      - "127.0.0.1:9090:8080"
+    environment:
+      # Permet aux tests Testcontainers de joindre les conteneurs qu'ils démarrent
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - kind
+
+volumes:
+  jenkins-home:
+
+networks:
+  kind:
+    external: true   # réseau créé par kind : Jenkins peut ainsi joindre le cluster
